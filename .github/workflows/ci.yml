@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run repository self-check
+        run: node scripts/self-check.mjs
+
+      - name: Run end-to-end smoke test (init + Dune ESLint + strict tsc)
+        shell: pwsh
+        run: |
+          $smokeDir = Join-Path $env:RUNNER_TEMP "ci-smoke-app"
+          if (Test-Path $smokeDir) { Remove-Item -Recurse -Force $smokeDir }
+
+          node scripts/init.mjs $smokeDir
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          Push-Location $smokeDir
+          try {
+            npm init -y | Out-Null
+            npm i -D eslint typescript
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+            New-Item -ItemType Directory -Force -Path src | Out-Null
+
+            Set-Content -Path src/index.ts -Value "// quick workaround`nexport const greet = (name: string): string => ``Hello, `${name}``;"
+            npx eslint -c templates/ts-dune-guardrails/eslint.dune.config.mjs src/index.ts
+            if ($LASTEXITCODE -eq 0) {
+              Write-Error "Expected Dune Comment Ban to fail on non-URL comment, but ESLint exited 0."
+              exit 1
+            }
+
+            Set-Content -Path src/index.ts -Value "export const greet = (name: string): string => ``Hello, `${name}``;"
+            npx eslint -c templates/ts-dune-guardrails/eslint.dune.config.mjs src/index.ts
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+            npx tsc --noEmit -p templates/ts-dune-guardrails/tsconfig.strict.json
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          finally {
+            Pop-Location
+            if (Test-Path $smokeDir) { Remove-Item -Recurse -Force $smokeDir }
+          }

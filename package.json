@@ -1,0 +1,39 @@
+{
+  "name": "poteto-orca-starter",
+  "version": "0.1.0",
+  "description": "Beginner-friendly, cross-platform starter kit for Orca ADE + OpenAI Codex CLI (Inverted Pyramid & Dune guardrails).",
+  "type": "module",
+  "bin": {
+    "poteto-orca-starter": "./scripts/init.mjs"
+  },
+  "files": [
+    "AGENTS.md",
+    ".agents",
+    "templates",
+    "scripts",
+    "docs",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "self-check": "node scripts/self-check.mjs"
+  },
+  "keywords": [
+    "codex",
+    "openai",
+    "orca",
+    "pstack",
+    "dune",
+    "eslint",
+    "typescript",
+    "agents"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cyiping/poteto-orca-starter.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
