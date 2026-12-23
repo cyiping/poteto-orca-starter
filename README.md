@@ -42,6 +42,19 @@ npm i -D eslint typescript
 ```
 *(Add `typescript-eslint` if you also want ESLint to parse TypeScript-specific syntax in `.ts`/`.tsx` files.)*
 
+### Optional: Global Skills Mode (Use Across All Projects)
+If you prefer to install `$poteto-mode`, `$how`, and `$verify` once for your user account (while keeping `AGENTS.md` and Stage 0 guardrails per-repo), copy `.agents/skills/` into `~/.agents/skills/` (verified on Codex CLI):
+
+- **Windows PowerShell:**
+  ```powershell
+  New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
+  Copy-Item -Recurse -Force .agents\skills\* "$HOME\.agents\skills\"
+  ```
+- **macOS / Linux:**
+  ```bash
+  mkdir -p ~/.agents/skills && cp -R .agents/skills/* ~/.agents/skills/
+  ```
+
 ### Step 3: Open in Orca & Run `$poteto-mode`
 1. Open `../my-app` in **Orca ADE**.
 2. Start a Codex session and invoke:
