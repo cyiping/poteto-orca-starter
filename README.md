@@ -52,6 +52,15 @@ npm i -D eslint typescript
 
 ---
 
+## Daily Workflow (4-Step Loop)
+
+1. **Bootstrap Once per Project**: Run `node <path-to-poteto-orca-starter>/scripts/init.mjs .`, install `eslint` & `typescript`, wire `lint`/`typecheck`, and open the folder in Orca.
+2. **Prompt with `$poteto-mode`**: Always state **Goal + Pass/Fail Check + Expected Evidence** (e.g., `$poteto-mode Build <feature> under features/<name>/. Pass check: lint & typecheck exit 0. Evidence: show command outputs.`).
+3. **Parallelize Smartly**: Stay solo (1 chat) by default; only spin up **1–3 parallel Orca worktrees** when tasks touch completely independent directories (prevents 429 rate limits).
+4. **`$verify` & Weed the Garden**: Run `$verify` before merging. Whenever Codex repeats the same mistake, tell it: *"Turn this mistake into a deterministic ESLint or TypeScript rule so it fails automatically next time."*
+
+---
+
 ## Gifted / Low-Tier API Rate Limit Survival Guide
 
 If you are running on gifted credits, Tier 1, or strict RPM/TPM limits:
@@ -75,8 +84,8 @@ If you are running on gifted credits, Tier 1, or strict RPM/TPM limits:
   - `docs/feature-map.template.md` — Template for tracking user-facing flows, shortcuts, and selectors.
 - `scripts/init.mjs` — Cross-platform project bootstrapper (pure Node.js).
 - `scripts/self-check.mjs` — Repo integrity validator (pure Node.js).
-- `docs/STAGE-0-TO-3.md` — Plain-language roadmap from Stage 0 to Stage 3.
-- `docs/ORCA-CODEX-SETUP.md` — Windows PowerShell & macOS/Linux setup guide.
+- `docs/STAGE-0-TO-3.md` — The progression roadmap from Stage 0 solo guardrails to Stage 3 parallel software factory.
+- `docs/ORCA-CODEX-SETUP.md` — Windows PowerShell / Orca ADE / Codex CLI key binding & troubleshooting (including compatible model selection).
 
 ---
 
@@ -91,6 +100,10 @@ Or paste this directly into a Codex session in Orca to have the agent verify the
 ```text
 Inspect the repo, run `node scripts/self-check.mjs` and `git status`, and show me the exact command outputs.
 ```
+
+For the full end-to-end smoke test guide (including negative and positive ESLint/TypeScript checks), see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+> **Note:** If you run the full smoke test in a temporary `../test-my-app` folder (see `CONTRIBUTING.md`), please delete `../test-my-app` manually afterward—Orca's safety policy blocks automated deletion of external folders.
 
 ---
 

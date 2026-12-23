@@ -55,3 +55,9 @@ node scripts/init.mjs ../my-project
 2. **Cap Parallel Worktrees to 1–3:** When using `orca dispatch --agent codex`, never launch more than 3 parallel worktrees on gifted or Tier 1 API accounts.
 3. **Disjoint Ownership:** Only parallelize tasks that touch separate folders (e.g., `features/search` and `features/settings`).
 4. **Always Close with `$verify`:** Have each worktree agent run Stage 0 lint/typecheck and Stage 1 runtime checks before you merge its branch.
+
+---
+
+## 5. Troubleshooting
+
+- **Default Model Fails on Gifted / Low-Tier API Accounts:** If Codex CLI errors out on its default model under a gifted or low-tier OpenAI API account, switch to a compatible model available on your account (for example, `GPT-6-Astra`).
