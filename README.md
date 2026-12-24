@@ -1,3 +1,5 @@
+![Poteto Orca Starter — all-white starship banner](docs/assets/poteto-orca-starter-banner.png)
+
 # poteto-orca-starter
 
 A beginner-friendly, cross-platform starter kit for **Orca ADE + OpenAI Codex CLI**, grounded in Lauren Tan's (`@poteto`) **Inverted Pyramid** and **Dune** methodology (`pstack`), plus community adaptations (`ScriptedAlchemy/pstack-codex`, `yabasha/pstack-openai`).
